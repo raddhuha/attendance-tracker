@@ -99,7 +99,7 @@ export const AttendanceTracker: React.FC = () => {
               <p className="text-sm text-blue-700">
                 <strong>Cara Penggunaan:</strong>
                 <br />
-                1. Klik "Start Camera" untuk mengaktifkan kamera
+                1. Klik Start Camera untuk mengaktifkan kamera
                 <br />
                 2. Posisikan diri Anda di depan kamera
                 <br />

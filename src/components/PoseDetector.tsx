@@ -1,6 +1,6 @@
 import React, { useRef, useEffect, useState, useCallback } from 'react'
 import { PoseLandmarker, FilesetResolver, DrawingUtils } from '@mediapipe/tasks-vision'
-import { PersonTracker, PoseResult, PoseState } from '@/types'
+import { BoundingBox, PersonTracker, PoseState } from '@/types'
 import { detectSittingPose, calculateBoundingBox, calculatePoseConfidence } from '@/utils/poseUtils'
 import { getCurrentTimestamp, calculateSessionDuration } from '@/utils/timeUtils'
 import { TimeDisplay } from './TimeDisplay'
@@ -85,7 +85,7 @@ export const PoseDetector: React.FC<PoseDetectorProps> = ({ isActive }) => {
   }, [])
 
   // Update tracker state based on pose detection
-  const updateTracker = useCallback((poseState: PoseState, boundingBox: any, confidence: number) => {
+  const updateTracker = useCallback((poseState: PoseState, boundingBox: BoundingBox, confidence: number) => {
     const now = getCurrentTimestamp()
     setTracker(prevTracker => {
       const newTracker = { ...prevTracker }
